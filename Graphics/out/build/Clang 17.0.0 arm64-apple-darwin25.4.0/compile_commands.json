@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/Users/evanfessenden/Projects/Soft Matter Project/out/build/Clang 17.0.0 arm64-apple-darwin25.4.0",
+  "command": "/usr/bin/clang++  -I\"/Users/evanfessenden/Projects/Soft Matter Project/dependencies/include\" -isystem /opt/homebrew/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -g -arch arm64 -o CMakeFiles/smpfinal.dir/main.cpp.o -c \"/Users/evanfessenden/Projects/Soft Matter Project/main.cpp\"",
+  "file": "/Users/evanfessenden/Projects/Soft Matter Project/main.cpp",
+  "output": "CMakeFiles/smpfinal.dir/main.cpp.o"
+},
+{
+  "directory": "/Users/evanfessenden/Projects/Soft Matter Project/out/build/Clang 17.0.0 arm64-apple-darwin25.4.0",
+  "command": "/usr/bin/clang++  -I\"/Users/evanfessenden/Projects/Soft Matter Project/dependencies/include\" -isystem /opt/homebrew/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -g -arch arm64 -o CMakeFiles/smpfinal.dir/glad.cpp.o -c \"/Users/evanfessenden/Projects/Soft Matter Project/glad.cpp\"",
+  "file": "/Users/evanfessenden/Projects/Soft Matter Project/glad.cpp",
+  "output": "CMakeFiles/smpfinal.dir/glad.cpp.o"
+}
+]
