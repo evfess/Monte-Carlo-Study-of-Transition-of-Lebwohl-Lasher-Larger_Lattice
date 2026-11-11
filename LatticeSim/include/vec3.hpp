@@ -82,6 +82,16 @@ struct vec3 {
         };
     }
 
+    T dot(const vec3<T> &v) const
+    {
+        return x*v.x + y*v.y + z*v.z;
+    }
+
+    T norm() const
+    {
+        return sqrt(x*x + y*y + z*z);
+    }
+
     T& operator[](size_t index)
     {
         if (index > 2 || index < 0) {

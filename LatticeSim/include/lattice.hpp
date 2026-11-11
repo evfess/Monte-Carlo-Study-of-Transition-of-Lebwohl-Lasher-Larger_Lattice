@@ -4,12 +4,8 @@
 #include "depends.hpp"
 #include "molecule.hpp"
 #include "angle.hpp"
+#include "vec3.hpp"
 #include "constants.hpp"
-
-static std::random_device rd;
-static std::mt19937 gen{rd()};
-
-static std::uniform_real_distribution<double> unitDist(0.0, 1.0);
 
 struct Lattice {
 
@@ -22,29 +18,47 @@ struct Lattice {
 
     double order; // order parameter (<P2>)
 
+    std::mt19937 gen{};
+    std::uniform_real_distribution<double> unitDist;
+
     // Creates a cubic lattice (NxNxN), N:=number of molecules, 
     // at a certain temperature
     Lattice(size_t n, double temp) 
     : lattice{n*n*n}, size{n}, temperature{temp} 
-    , directorTheta{0.0}, directorPhi{0.0}, order{-1.0} {
+    , directorTheta{0.0}, directorPhi{0.0}, order{-1.0}
+    , gen{std::random_device{}()}, unitDist{0.0, 1.0} {
         
         calcDirectorAndOrderParameters();
     }
 
     // Initialize the cubic lattice with all molecules pointing at (0,0)
     // with temperature 'temp'
-    void init(double temp) {
+    void init(double temp, std::string orderedness) {
         temperature = temp;
-        for (Molecule &molecule : lattice) {
-            molecule = Molecule(0.0, 0.0);
+
+        if (orderedness == "ordered") {
+            for (Molecule &molecule : lattice) {
+            molecule = Molecule{};
+            }
         }
+        else {
+            for (Molecule &molecule : lattice) {
+
+                double randomZ = genZ();
+                double r = sqrt(1.0 - randomZ * randomZ);
+                double phi = genPhi();
+                
+                molecule = {vec3<double>{r*cos(phi), r*sin(phi), randomZ}};
+            }
+        }
+        
         calcDirectorAndOrderParameters();
     }
 
-    // Generates a random angle between 0 and PI
-    double genTheta()
+    // Generates a random z-value between -1 and 1
+    double genZ()
     {
-        return acos(-1.0 + 2.0 * unitDist(gen));
+        return unitDist(gen) * 2.0 - 1.0;
     }
 
     // Generates a random angle between 0 and 2PI
@@ -114,9 +128,9 @@ struct Lattice {
 
         Molecule current = atPos(x,y,z);
 
-        double ux = sin(current.theta.radians) * cos(current.phi.radians);
-        double uy = sin(current.theta.radians) * sin(current.phi.radians);
-        double uz = cos(current.theta.radians);
+        double ux = current.unitVector.x; // sin(current.theta.radians) * cos(current.phi.radians);
+        double uy = current.unitVector.y; // sin(current.theta.radians) * sin(current.phi.radians);
+        double uz = current.unitVector.z; //cos(current.theta.radians);
 
         Eigen::Vector3d littleu{ux, uy, uz};
 
@@ -161,7 +175,10 @@ struct Lattice {
                     Molecule current = atPos(x,y,z);
                     double currentEnergy = siteEnergy(x,y,z, current);
 
-                    Molecule trial = Molecule{genTheta(), genPhi()};
+                    double randomZ = genZ();
+                    double r = sqrt(1.0 - randomZ * randomZ);
+                    double phi = genPhi();
+                    Molecule trial = Molecule{vec3<double>{r*cos(phi), r*sin(phi), randomZ}};
                     double newEnergy = siteEnergy(x,y,z, trial);
 
                     double difference = newEnergy - currentEnergy;
