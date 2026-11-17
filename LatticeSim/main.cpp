@@ -1,7 +1,6 @@
 #include "include/latticeLib.hpp"
 
-constexpr size_t STEP_SIZE = 4000;
-constexpr double EQ_TEMP = 0.889;
+constexpr size_t STEP_SIZE = 50;
 
 static std::random_device rd;
 
@@ -11,7 +10,7 @@ void recordMultiple(Lattice* current, size_t eq, size_t num);
 
 int main(int argc, char* argv[]) {
     if (argc == 4 && std::string(argv[1]) == "r") {
-        Lattice atEq{20, 1.0 / std::stod(argv[3])};
+        Lattice atEq{30, 1.0 / std::stod(argv[3])};
         recordMultiple(&atEq, STEP_SIZE, std::stoi(argv[2]));
 
     } else {
@@ -52,12 +51,12 @@ void collectData(Lattice* current, double initial, double final, double interval
             Lattice localOrdered{lattice_size, t};
             localOrdered.init(t, "ordered");
             localOrdered.equilibrate(eq);
-            localOrdered.calcDirectorAndOrderParameters();
+            localOrdered.calcOrder();
 
             Lattice localDisordered{lattice_size, t};
             localDisordered.init(t, "disordered");
             localDisordered.equilibrate(eq);
-            localDisordered.calcDirectorAndOrderParameters();
+            localDisordered.calcOrder();
             // prevent thread from output jumbling
             #pragma omp critical
             {
@@ -69,7 +68,7 @@ void collectData(Lattice* current, double initial, double final, double interval
             Lattice localLattice{lattice_size, t};
             localLattice.init(t, orderedness);
             localLattice.equilibrate(eq);
-            localLattice.calcDirectorAndOrderParameters();
+            localLattice.calcOrder();
 
             // prevent thread from output jumbling
             #pragma omp critical
@@ -88,19 +87,19 @@ void recordMultiple(Lattice* current, size_t step_size, size_t num) {
     {
         Lattice localOrdered{lattice_size, temp};
         localOrdered.init(temp, "ordered");
-        localOrdered.equilibrate(9000);
+        localOrdered.equilibrate(80000);
 
         Lattice localDisordered{lattice_size, temp};
         localDisordered.init(temp, "disordered");
-        localDisordered.equilibrate(9000);
+        localDisordered.equilibrate(80000);
 
         #pragma omp for schedule(static)
         for (size_t i = 0; i < num / 2; i++) {
             localOrdered.equilibrate(step_size);
-            localOrdered.calcDirectorAndOrderParameters();
+            localOrdered.calcOrder();
 
             localDisordered.equilibrate(step_size);
-            localDisordered.calcDirectorAndOrderParameters();
+            localDisordered.calcOrder();
 
             #pragma omp critical
             {

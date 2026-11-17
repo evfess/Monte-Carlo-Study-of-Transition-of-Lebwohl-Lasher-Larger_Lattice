@@ -4,12 +4,13 @@
 #include "angle.hpp"
 #include "vec3.hpp"
 
-struct Molecule {
+struct alignas(32) Molecule {
 
     // Angle theta; // orientation polar angle
     // Angle phi; // orientation azimuthal angle
 
     vec3<double> unitVector;
+    double pad = 0.0;
 
     // Molecule() 
     // : theta{Angle{0.0}}, phi{Angle{0.0}} {}

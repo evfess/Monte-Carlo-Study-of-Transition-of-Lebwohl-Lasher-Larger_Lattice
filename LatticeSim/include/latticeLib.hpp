@@ -6,5 +6,6 @@
 #include "vec3.hpp"
 #include "molecule.hpp"
 #include "lattice.hpp"
+#include "xoshiro256pp.hpp"
 
 #endif
