@@ -10,11 +10,11 @@ void recordMultiple(Lattice* current, size_t eq, size_t num);
 
 int main(int argc, char* argv[]) {
     if (argc == 4 && std::string(argv[1]) == "r") {
-        Lattice atEq{30, 1.0 / std::stod(argv[3])};
+        Lattice atEq{12, 1.0 / std::stod(argv[3])};
         recordMultiple(&atEq, STEP_SIZE, std::stoi(argv[2]));
 
     } else {
-        Lattice nearEq{20, 0.1};
+        Lattice nearEq{12, 0.1};
         Lattice farEq{10, 0.1};
         Lattice* current;
         
