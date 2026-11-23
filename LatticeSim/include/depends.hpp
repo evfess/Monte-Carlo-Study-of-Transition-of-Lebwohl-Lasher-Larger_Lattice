@@ -12,4 +12,6 @@
 
 #include "../dependencies/Eigen/Dense"
 
+#include <omp.h>
+
 #endif

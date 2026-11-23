@@ -10,7 +10,7 @@ struct vec3 {
     vec3(T x, T y, T z)
         : x{x}, y{y}, z{z} {}
 
-    vec3<T> operator+(const vec3<T> &v)
+    vec3<T> operator+(const vec3<T> &v) const
     {
         return vec3{
             x + v.x,
@@ -19,7 +19,7 @@ struct vec3 {
         };
     }
 
-    vec3<T> operator-(const vec3<T> &v)
+    vec3<T> operator-(const vec3<T> &v) const
     {
         return vec3<T>{
             x - v.x,
@@ -28,7 +28,7 @@ struct vec3 {
         };
     }
 
-    vec3<T> operator*(T s)
+    vec3<T> operator*(T s) const
     {
         return vec3<T>{
             x * s,
@@ -37,7 +37,7 @@ struct vec3 {
         };
     }
 
-    vec3<T> operator/(T s)
+    vec3<T> operator/(T s) const
     {
         return vec3<T>{
             x / s,
@@ -48,43 +48,49 @@ struct vec3 {
 
     vec3<T>& operator+=(const vec3<T> &v)
     {
-        return vec3<T>{
-            x += v.x,
-            y += v.y,
-            z += v.z
-        };
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
     }
 
     vec3<T>& operator-=(const vec3<T> &v)
     {
-        return vec3<T>{
-            x -= v.x,
-            y -= v.y,
-            z -= v.z
-        };
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
     }
 
     vec3<T>& operator*=(T s)
     {
-        return vec3<T>{
-            x *= s,
-            y *= s,
-            z *= s
-        };
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
     }
 
     vec3<T>& operator/=(T s)
     {
-        return vec3<T>{
-            x /= s,
-            y /= s,
-            z /= s
-        };
+        T inv = static_cast<T>(1) / s;
+        x *= inv;
+        y *= inv;
+        z *= inv;
+        return *this;
     }
 
     T dot(const vec3<T> &v) const
     {
         return x*v.x + y*v.y + z*v.z;
+    }
+
+    vec3<T> cross(const vec3<T> &v) const 
+    {
+        return vec3<T>{
+            y*v.z - z*v.y,
+            z*v.x - x*v.z,
+            x*v.y - y*v.x
+        };
     }
 
     T norm() const

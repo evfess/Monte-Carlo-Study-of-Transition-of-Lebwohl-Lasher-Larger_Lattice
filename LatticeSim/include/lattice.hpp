@@ -5,6 +5,7 @@
 #include "molecule.hpp"
 #include "angle.hpp"
 #include "vec3.hpp"
+#include "vec4.hpp"
 #include "constants.hpp"
 #include "xoshiro256pp.hpp"
 
@@ -17,20 +18,33 @@ struct Lattice {
     size_t numSites;
     double temperature; // temp is in units k/eps
 
+    std::vector<int> evenSites;
+    std::vector<int> oddSites;
+
     double order; // order parameter (<P2>)
 
     Xoshiro256pp gen{};
+    std::vector<Xoshiro256pp> threadGens;
     std::uniform_real_distribution<double> symDist;
     std::uniform_real_distribution<double> unitDist;
 
     // Creates a cubic lattice (NxNxN), N:=number of molecules, 
     // at a certain temperature
+    // N MUST be even for parallelization (checkerboard)
     Lattice(size_t n, double temp) 
     : lattice{n*n*n}, neighbors{n*n*n}, size{n}, numSites{n*n*n}
     , temperature{temp}, order{-1.0}
     , gen{std::random_device{}()}, symDist{-1.0, 1.0}, unitDist{0.0, 1.0} {
         
+        int maxThreads = omp_get_max_threads();
+        std::random_device rd;
+        for (int t = 0; t < maxThreads; t++) {
+            uint64_t seed = (static_cast<uint64_t>(rd()) << 32) ^ static_cast<uint64_t>(rd());
+            threadGens.emplace_back(seed + static_cast<uint64_t>(t) * 0x9e3779b97f4a7c15ULL);
+        }
+
         buildNeighborTable();
+        buildCheckerboard();
         calcOrder();
     }
 
@@ -47,7 +61,7 @@ struct Lattice {
         else {
             for (Molecule &molecule : lattice) {
 
-                molecule = genUnitVec();
+                molecule = genUnitVec(gen);
             }
         }
         
@@ -73,6 +87,27 @@ struct Lattice {
         }
     }
 
+    void buildCheckerboard() {
+        int s = static_cast<int>(size);
+        evenSites.reserve(numSites / 2);
+        oddSites.reserve(numSites / 2);
+
+        for (int z = 0; z < s; z++) {
+            for (int y = 0; y < s; y++) {
+                for (int x = 0; x < s; x++) {
+                    int index = siteIndex(x, y, z);
+                    if ((x + y + z) % 2 == 0) {
+                        evenSites.push_back(index);
+                    }
+                    else {
+                        oddSites.push_back(index);
+                    }
+                }
+            }
+        }
+
+    }
+
     // Finds and returns a site index at the position (x,y,z) in the lattice,
     // with periodic boundaries (if past bounds, return the one at the other side)
     int siteIndex(int x, int y, int z) {
@@ -88,18 +123,46 @@ struct Lattice {
     }
 
     // Generates a unit vector randomly distributed across the unit sphere
-    vec3<double> genUnitVec() {
+    vec3<double> genUnitVec(Xoshiro256pp &localGenerator) {
+        
         double x1, x2, s;
-
         do {
-            x1 = symDist(gen);
-            x2 = symDist(gen);
+            x1 = symDist(localGenerator);
+            x2 = symDist(localGenerator);
             s = x1*x1 + x2*x2;
         }
         while (s >= 1.0 || s == 0.0);
 
         double factor = 2.0 * std::sqrt(1.0 - s);
         return vec3<double>{x1 * factor, x2 * factor, 1.0 - 2.0 * s};
+    }
+
+    // Rotates a unit vector by a random axis by some delta
+    vec3<double> rotateUnitVec(Xoshiro256pp &localGenerator, std::uniform_real_distribution<double> &localSymDist, const vec3<double> &v) {
+        
+        double x1, x2, x3, s;
+        
+        do {
+            x1 = localSymDist(localGenerator);
+            x2 = localSymDist(localGenerator);
+            x3 = localSymDist(localGenerator);
+            s = x1*x1 + x2*x2 + x3*x3;
+        }
+        while (s >= 1.0 || s == 0.0);
+
+        x1 *= constants::DELTA;
+        x2 *= constants::DELTA;
+        x3 *= constants::DELTA;
+        
+        double invnorm = 1.0 / sqrt(1.0 + s * constants::DELTA * constants::DELTA);
+        double w = invnorm;
+        x1 *= invnorm;
+        x2 *= invnorm;
+        x3 *= invnorm;
+
+        vec3<double> u{x1, x2, x3};
+
+        return u * 2.0 * u.dot(v) + v * (w*w - u.dot(u)) + u.cross(v) * 2.0 * w;
     }
 
     // Calculates the energy between neighboring molecules E_ij using thier orientations
@@ -110,7 +173,7 @@ struct Lattice {
     }
 
     // Calculates the Q-tensor of the system
-    Eigen::Matrix3d qTensor() {
+    Eigen::Matrix3d qTensor() const {
         double xx = 0.0, xy = 0.0, xz = 0.0;
         double yy = 0.0, yz = 0.0, zz = 0.0;
 
@@ -131,24 +194,6 @@ struct Lattice {
              scale * xz,       scale * yz,       scale * zz - 0.5;
         return Q;
 
-    }
-
-    // Calculates the outer product of the orientation vector of a molecule
-    Eigen::Matrix3d uOuterProd(int x, int y, int z) {
-
-        Eigen::Matrix3d U{};
-
-        Molecule current = lattice[siteIndex(x, y, z)];
-
-        double ux = current.unitVector.x; // sin(current.theta.radians) * cos(current.phi.radians);
-        double uy = current.unitVector.y; // sin(current.theta.radians) * sin(current.phi.radians);
-        double uz = current.unitVector.z; //cos(current.theta.radians);
-
-        Eigen::Vector3d littleu{ux, uy, uz};
-
-        U = littleu * littleu.transpose();
-
-        return U;
     }
 
     // Calculates the order parameter of the system
@@ -175,32 +220,103 @@ struct Lattice {
 
     // One pass through the lattice, after many passes should
     // reach equilibrium, returns the total energy
-    void equilibrate() {
+    double equilibrate() {
+        size_t accepted = 0;
         double invTemp = 1.0 / temperature;
 
         for (size_t i = 0; i < numSites; i++) {
+            vec3<double> uCurr = lattice[i].unitVector;
+            vec3<double> uTrial = rotateUnitVec(gen, symDist, uCurr);// uCurr + genUnitVec(gen) * constants::DELTA;
 
-            vec3<double> uTrial = genUnitVec();
-            double difference = energyDiff(i, lattice[i].unitVector, uTrial);
+            double difference = energyDiff(i, uCurr, uTrial);
 
             if (difference < 0.0) {
                 lattice[i].unitVector = uTrial;
-            } else{
+                accepted++;
+            } else {
                 double exponent = -difference * invTemp;
-
-                if (exponent > -36.0 && unitDist(gen) < std::exp(-difference * invTemp)) {
-
+                if (exponent > -36.0 && unitDist(gen) < std::exp(exponent)) {
                     lattice[i].unitVector = uTrial;
+                    accepted++;
                 }
             }
         }
+        return static_cast<double>(accepted) / numSites;
     }
 
     // equilibrates n times
-    void equilibrate(size_t n) { 
+    double equilibrate(size_t n) { 
+        double accepted = 0.0;
         for (size_t i = 0; i < n; i++) {
-            equilibrate();
+            accepted += equilibrate();
         }
+        return accepted / n;
+    }
+
+    // One pass through the lattice, after many passes should
+    // reach equilibrium, returns the total energy
+    // Runs parity in parallel
+    double equilibrateParallel(size_t n) {
+        double invTemp = 1.0 / temperature;
+        size_t accepted = 0;
+
+        #pragma omp parallel reduction(+:accepted)
+        {
+            int threadID = omp_get_thread_num();
+            Xoshiro256pp &localGenerator = threadGens[threadID];
+            std::uniform_real_distribution<double> localSymDist{-1.0, 1.0};
+            std::uniform_real_distribution<double> localUnitDist{0.0, 1.0};
+
+            for (size_t step = 0; step < n; step++) {
+                // Update all EVEN sites in any order:
+                #pragma omp for schedule(static)
+                for (size_t index = 0; index < evenSites.size(); index++) {
+                    int i = evenSites[index];
+                    vec3<double> uCurr = lattice[i].unitVector;
+                    vec3<double> uTrial = rotateUnitVec(localGenerator, localSymDist, uCurr); // uCurr + genUnitVec(localGenerator) * constants::DELTA;
+
+                    double difference = energyDiff(i, uCurr, uTrial);
+                    if (difference < 0.0) {
+                        lattice[i].unitVector = uTrial;
+                        accepted++;
+                    } else{
+                        double exponent = -difference * invTemp;
+
+                        if (exponent > -36.0 && localUnitDist(localGenerator) < std::exp(-difference * invTemp)) {
+
+                            lattice[i].unitVector = uTrial;
+                            accepted++;
+                        }
+                    }
+                }
+                // End omp
+
+                // Update all EVEN sites in any order:
+                #pragma omp for schedule(static)
+                for (size_t index = 0; index < oddSites.size(); index++) {
+                    int i = oddSites[index];
+                    vec3<double> uCurr = lattice[i].unitVector;
+                    vec3<double> uTrial = rotateUnitVec(localGenerator, localSymDist, uCurr); // uCurr + genUnitVec(localGenerator) * constants::DELTA;
+
+                    double difference = energyDiff(i, uCurr, uTrial);
+                    if (difference < 0.0) {
+                        lattice[i].unitVector = uTrial;
+                        accepted++;
+                    } else{
+                        double exponent = -difference * invTemp;
+
+                        if (exponent > -36.0 && localUnitDist(localGenerator) < std::exp(-difference * invTemp)) {
+
+                            lattice[i].unitVector = uTrial;
+                            accepted++;
+                        }
+                    }
+                }
+                // End omp
+            }
+        }
+        return static_cast<double>(accepted) / (numSites * n);
+        
     }
 
     // Calculates the energy of a configuration (one site on the lattice)
