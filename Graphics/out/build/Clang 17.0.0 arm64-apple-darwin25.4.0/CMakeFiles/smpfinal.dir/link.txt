@@ -1,1 +1,0 @@
-/usr/bin/clang++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/smpfinal.dir/main.cpp.o CMakeFiles/smpfinal.dir/glad.cpp.o -o smpfinal  -Wl,-rpath,/opt/homebrew/lib /opt/homebrew/lib/libglfw.3.5.dylib -framework OpenGL

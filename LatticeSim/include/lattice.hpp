@@ -140,29 +140,26 @@ struct Lattice {
     // Rotates a unit vector by a random axis by some delta
     vec3<double> rotateUnitVec(Xoshiro256pp &localGenerator, std::uniform_real_distribution<double> &localSymDist, const vec3<double> &v) {
         
-        double x1, x2, x3, s;
+        double x1, x2, s;
         
         do {
             x1 = localSymDist(localGenerator);
             x2 = localSymDist(localGenerator);
-            x3 = localSymDist(localGenerator);
-            s = x1*x1 + x2*x2 + x3*x3;
+            s = x1*x1 + x2*x2;
         }
         while (s >= 1.0 || s == 0.0);
 
-        x1 *= constants::DELTA;
-        x2 *= constants::DELTA;
-        x3 *= constants::DELTA;
-        
-        double invnorm = 1.0 / sqrt(1.0 + s * constants::DELTA * constants::DELTA);
-        double w = invnorm;
-        x1 *= invnorm;
-        x2 *= invnorm;
-        x3 *= invnorm;
+        double factor = 2.0 * sqrt(1.0 - s);
+        vec3<double> axis{x1*factor, x2*factor, 1.0-2.0*s};
 
-        vec3<double> u{x1, x2, x3};
+        double angle = localSymDist(localGenerator) * constants::DELTA;
+        double c = cos(angle);
+        double sn = sin(angle);
 
-        return u * 2.0 * u.dot(v) + v * (w*w - u.dot(u)) + u.cross(v) * 2.0 * w;
+        vec3<double> rotated = v * c + axis.cross(v) * sn + axis * (axis.dot(v) * (1.0 - c));
+
+        double invNorm = 1.0 / sqrt(rotated.dot(rotated));
+        return rotated * invNorm;
     }
 
     // Calculates the energy between neighboring molecules E_ij using thier orientations
@@ -198,10 +195,12 @@ struct Lattice {
 
     // Calculates the order parameter of the system
     void calcOrder() {
+        
         Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> eigensolver(qTensor(), Eigen::EigenvaluesOnly);
         if (eigensolver.info() != Eigen::Success) abort();
 
         order = eigensolver.eigenvalues()(2);
+        
     }
 
     double energyDiff(size_t site, const vec3<double> &uCurr, const vec3<double> &uTrial) const {
