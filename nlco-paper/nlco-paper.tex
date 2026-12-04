@@ -1,0 +1,75 @@
+\documentclass[%
+ reprint,
+%superscriptaddress,
+%groupedaddress,
+%unsortedaddress,
+%runinaddress,
+%frontmatterverbose, 
+%preprint,
+%preprintnumbers,
+%nofootinbib,
+%nobibnotes,
+%bibnotes,
+ amsmath,amssymb,
+ aps,
+ showkeys
+%pra,
+%prb,
+%rmp,
+%prstab,
+%prstper,
+%floatfix,
+]{revtex4-2}
+
+
+% Useful packages
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{circuitikz}
+\usepackage{amsmath}
+\usepackage{commath}
+\usepackage{bm}
+\usepackage{braket}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{nicematrix}
+
+\usepackage{hyperref}% add hypertext capabilities
+%\usepackage[mathlines]{lineno}% Enable numbering of text and display math
+%\linenumbers\relax % Commence numbering lines
+
+\usepackage[nameinlink]{cleveref}
+\usepackage{autonum}
+
+\hypersetup{colorlinks=True, 
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue}
+    
+\graphicspath{{../figures}}
+
+\begin{document}
+
+\title{Liquid Crystal Nematic-Isotropic Phase Transition --- A Monte Carlo Calculation}
+
+\author{Evan Fessenden}
+\affiliation{Department of Physics, Virginia Tech, Blacksburg, Virginia 24060, USA}
+
+\date{\today}
+
+\input{abstract.tex} % Abstract
+
+\keywords{}
+\maketitle
+
+
+\input{intro.tex} % I. Introduction
+
+\input{exp-res.tex} % II. Experiments and Results
+
+\input{conc.tex} % III. Conclusions
+
+
+\bibliography{references} % Produces the bibliography via BibTeX.
+
+\end{document}
