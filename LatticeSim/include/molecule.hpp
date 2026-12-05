@@ -19,7 +19,7 @@ struct alignas(32) Molecule {
     : unitVector{u/u.norm()} {}
 
     double cosAngleBetween(const Molecule &m) const {
-        return unitVector.dot(m.unitVector)/(unitVector.norm() * m.unitVector.norm());
+        return unitVector.dot(m.unitVector); // /(unitVector.norm() * m.unitVector.norm());
     }
 
 };

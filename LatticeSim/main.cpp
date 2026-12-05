@@ -12,11 +12,11 @@ void timeTrace(Lattice* current, size_t spacing, size_t total_sweeps);
 
 int main(int argc, char* argv[]) {
     if (argc == 4 && std::string(argv[1]) == "r") {
-        Lattice atEq{20, 1.0 / std::stod(argv[3])};
+        Lattice atEq{36, 1.0 / std::stod(argv[3])};
         recordMultiple(&atEq, STEP_SIZE, std::stoi(argv[2]));
 
     } else if (argc == 6 && std::string(argv[1]) == "t") {
-        Lattice atEq{20, 0.1};
+        Lattice atEq{36, 0.1};
         atEq.init(1.0 / std::stod(argv[5]), argv[4]);
         timeTrace(&atEq, std::stoi(argv[2]), std::stoi(argv[3]));
 
