@@ -35,7 +35,7 @@ $N$ is the total number of particles in the system ($L^3$), $i$ is the index of 
     Q_{\alpha\beta}=\frac{1}{N}\sum_i^N{\left(\frac{3}{2}u_\alpha^{(i)} u_\beta^{(i)} - \frac{1}{2}\delta_{\alpha\beta}\right)}.
 \end{equation}
 
-The scalar order parameter $M$ is the largest eigenvalue of the $\mathbf{Q}$-tensor, and the director $\mathbf{n}$ is its corresponding eigenvector. 
+The scalar order parameter $M$ is the largest eigenvalue of the $\mathbf{Q}$-tensor, and the director $\mathbf{n}$ is its corresponding eigenvector. We were able to efficiently calculate the eigenvalues of the $\mathbf{Q}$-tensor with the help of the C\texttt{++} linear algebra library, Eigen.
 
 \subsection{\label{sec:monte}Monte Carlo Calculation}
 
@@ -60,4 +60,4 @@ The first experiment was a coarse sweep through temperatures ranging from $\beta
 
 The second experiment that we performed was a targeted sample at temperatures very close to the transition temperature. The goals of this experiment were to obtain a more exact estimate of the first order phase transition temperature of an $L=42$ lattice. First, the lattice was initialized and equilibrated 50 thousand times. Then every 200 equilibrations after the initial burn-in period, the parameters were recorded. The reason for spacing out the recordings was to decrease how correlated each recorded state was with the previous recording. The more the state could forget its previous state, the more independent each sample could be. We found 200 to be long enough to have systems transition between phases, but not too long as to make computation time within reason. These trials were performed at 11 temperatures between $0.8888\le\beta\epsilon\le 0.8920$. These values were chosen because they were evenly distributed around the exact transition temperature. The histograms at select temperatures are shown in~\cref{fig:histo}
 
-Both of these experiments were completed using a C\texttt{++} program written for these specific experiments. The data interpretation was completed using a Jupyter Notebook. 
+Both of these experiments were completed using a C\texttt{++} program written for these specific experiments. The data interpretation was completed using a Jupyter Notebook. The lattice updates were parallelized by numbering lattice sites in a checkerboard pattern (evens in one pass and odds in the next) instead of sequentially, using the OpenMP C\texttt{++} library to spread the workload across all CPU threads. This decreased runtime exponentially\cite{my_extra_note}.

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  9 DEC 2026 10:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  9 DEC 2026 17:15
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1041,42 +1041,65 @@ pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) h
                    \relax 
 l.34 \begin{equation}
                      ) (./res.tex
-<../LatticeSim/figures/brokenplot.png, id=81, 579.1236pt x 190.0701pt>
+<../LatticeSim/figures/brokenplot.png, id=82, 434.5836pt x 147.1899pt>
 File: ../LatticeSim/figures/brokenplot.png Graphic file (type png)
 <use ../LatticeSim/figures/brokenplot.png>
 Package pdftex.def Info: ../LatticeSim/figures/brokenplot.png  used on input line 5.
-(pdftex.def)             Requested size: 510.0pt x 167.38979pt.
-<../LatticeSim/figures/histogram_grid.png, id=83, 723.6636pt x 759.7986pt>
+(pdftex.def)             Requested size: 510.0pt x 172.73927pt.
+<../LatticeSim/figures/histogram_grid.png, id=84, 550.2156pt x 723.6636pt>
 File: ../LatticeSim/figures/histogram_grid.png Graphic file (type png)
 <use ../LatticeSim/figures/histogram_grid.png>
 Package pdftex.def Info: ../LatticeSim/figures/histogram_grid.png  used on input line 11.
-(pdftex.def)             Requested size: 510.0pt x 535.461pt.
-) [2
+(pdftex.def)             Requested size: 510.0pt x 670.8028pt.
+
+
+LaTeX Warning: Float too large for page by 44.0528pt on input line 13.
+
+[2
 pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.71 
-     ] (./conc.tex) (./nlco-paper.bbl) [3 <../LatticeSim/figures/brokenplot.png>] [4 <../LatticeSim/figures/histogram_grid.png>] (./nlco-paper.aux)
+l.17 
+     ]
+\g__nicematrix_max_cell_width_dim=\dimen363
+\c@iRow=\count390
+\c@jCol=\count391
+\l__nicematrix_cell_box=\box96
+\l__nicematrix_the_array_box=\box97
+\l__nicematrix_left_delim_dim=\dimen364
+\l__nicematrix_right_delim_dim=\dimen365
+\l__nicematrix_weight_int=\count392
+\g__nicematrix_ddots_int=\count393
+\g__nicematrix_iddots_int=\count394
+\g__nicematrix_delta_x_one_dim=\dimen366
+\g__nicematrix_delta_y_one_dim=\dimen367
+\g__nicematrix_delta_x_two_dim=\dimen368
+\g__nicematrix_delta_y_two_dim=\dimen369
+\l__nicematrix_initial_i_int=\count395
+\l__nicematrix_initial_j_int=\count396
+\l__nicematrix_final_i_int=\count397
+\l__nicematrix_final_j_int=\count398
+) (./conc.tex) (./nlco-paper.bbl [3 <../LatticeSim/figures/brokenplot.png>] [4 <../LatticeSim/figures/histogram_grid.png>]) [5] (./nlco-paper.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `nlco-paper.out' has not changed.
-(rerunfilecheck)             Checksum: 0D26C11F30F2188CA1077846EEC4016F;1736.
+(rerunfilecheck)             Checksum: 1E6E88C95867169BEF49524967E482F4;1810.
  ) 
 Here is how much of TeX's memory you used:
- 49380 strings out of 473190
- 1204044 string characters out of 5715801
- 1831521 words of memory out of 5000000
- 72101 multiletter control sequences out of 15000+600000
+ 49819 strings out of 473190
+ 1213372 string characters out of 5715801
+ 1845521 words of memory out of 5000000
+ 72535 multiletter control sequences out of 15000+600000
  570468 words of font info for 77 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,9n,105p,1210b,1123s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on nlco-paper.pdf (4 pages, 606012 bytes).
+ 99i,13n,105p,1210b,1209s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
+Output written on nlco-paper.pdf (5 pages, 655178 bytes).
 PDF statistics:
- 215 PDF objects out of 1000 (max. 8388607)
- 162 compressed objects within 2 object streams
- 29 named destinations out of 1000 (max. 500000)
+ 244 PDF objects out of 1000 (max. 8388607)
+ 186 compressed objects within 2 object streams
+ 34 named destinations out of 1000 (max. 500000)
  111 words of extra memory for PDF output out of 10000 (max. 10000000)
 
