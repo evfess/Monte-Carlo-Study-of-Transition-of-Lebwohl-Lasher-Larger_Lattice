@@ -174,6 +174,7 @@ struct Lattice {
         double xx = 0.0, xy = 0.0, xz = 0.0;
         double yy = 0.0, yz = 0.0, zz = 0.0;
 
+        // Compute the outer product of u and u
         for (size_t i = 0; i < numSites; i++) {
             const vec3<double> &u = lattice[i].unitVector;
             xx += u.x * u.x;
@@ -184,6 +185,7 @@ struct Lattice {
             zz += u.z * u.z;
         }
 
+        // Subtract 0.5 times the kronecker delta
         double scale = 1.5 / static_cast<double>(numSites);
         Eigen::Matrix3d Q{};
         Q << scale * xx - 0.5, scale * xy,       scale * xz,

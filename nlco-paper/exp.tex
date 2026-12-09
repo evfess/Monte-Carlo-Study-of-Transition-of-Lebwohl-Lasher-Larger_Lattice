@@ -1,0 +1,63 @@
+\section{\label{sec:setup}Experimental Setup}
+
+The goal of the experiment was to measure observables like order and energy of the lattice as temperature changed. The first step was to initialize a cubic $L\times L\times L$ lattice of molecules, where $L$ is the size of the lattice. To achieve a periodic boundary, the molecules on the opposing ends were made to interact with eachother as well. 
+
+The molecules were initialized in some state, either fully disordered or fully ordered, and equilibrated using Monte Carlo methods until the initial state was forgotten. Then we were able to calculate any observable we liked of the system. 
+
+In the Lebwohl and Lasher calculation, they observed a first order phase transition with an $L=20$ lattice. We were only able to observe a clear first order phase transition on an $L=42$ lattice. With lattice sizes lower than that, the phase transition was less discontinuous, meaning there wasn't one temperature where the order parameter of the system jumped sharply from one phase to the other. 
+
+\subsection{\label{sec:energy}Energy Description}
+
+The interaction energies were described by the second Legendre Polynomial, $P_2(x) = \frac{3x^2-1}{2}$:
+\begin{equation}
+    E_{i j} = -\epsilon{P_2(\cos{\theta_{i j}})},
+\end{equation}
+where $\epsilon$ is the maximum interaction energy, and $\theta_{i j}$ is the angle between the long axes of the rod-like molecule. Equilibration of the molecules was based off of whether this energy increased or decreased after changing direction.
+
+As described in the previous section, the Lebwohl and Lasher model only uses nearest neighbor interactions, so the total energy of the system is,
+\begin{equation}
+    E = -\epsilon \sum_{\langle i j \rangle}P_2(\cos{\theta_{i j}}),
+\end{equation}
+where $\langle i j \rangle$ designates only nearest neighbor molecules. The Monte Carlo method used will attempt to minimize this energy ($\theta_{i j}\rightarrow 0, \frac{\pi}{2}$), while thermal motion at certain temperatures will keep this from happening. 
+
+\subsection{\label{sec:order}Alignment Characterization}
+
+Determining how well the system aligns to an arbitrary director is more complicated than energy purely because of its direction component. In essence, the final expression will represent the value,
+\begin{equation}
+    M={\langle P_2(\cos{\theta})\rangle},
+\end{equation}
+where $M$ is the order of the system, and $\theta$ is the angle between the director of the molecule $\mathbf{u}$ and the director of the system $\mathbf{n}$. Instead of trying to determine what the best angle $n$ should be, we make use of the $\mathbf{Q}$-tensor\cite{introtoLC},
+\begin{equation}
+    Q_{\alpha\beta}=\frac{1}{N}\sum_i^N{\left(u_\alpha^{(i)} u_\beta^{(i)} - \frac{1}{3}\delta_{\alpha\beta}\right)}.
+\end{equation}
+$N$ is the total number of particles in the system ($L^3$), $i$ is the index of the molecule, and $\alpha, \beta$ are the Cartesian coordinates: $x,y$, and $z$. Often, and in this case, the expression for the $\mathbf{Q}$-tensor is multiplied by $3/2$, simply because in this experiment we want the order parameter to approach $M=1$ when all molecules are in alignment, so the equation used in practice is,
+\begin{equation}
+    Q_{\alpha\beta}=\frac{1}{N}\sum_i^N{\left(\frac{3}{2}u_\alpha^{(i)} u_\beta^{(i)} - \frac{1}{2}\delta_{\alpha\beta}\right)}.
+\end{equation}
+
+The scalar order parameter $M$ is the largest eigenvalue of the $\mathbf{Q}$-tensor, and the director $\mathbf{n}$ is its corresponding eigenvector. 
+
+\subsection{\label{sec:monte}Monte Carlo Calculation}
+
+Monte Carlo methods were used to equilibrate the system based off of the approach created by \textcite{metro}. One equilibration counts as carrying out the following list of actions, starting on the first molecule in the lattice: 
+\begin{enumerate}
+\item Rotate the molecule by a random amount on a randomly chosen axis
+\item Calculate the energy $E_n$ of the configuration (nearest neighbor energies)
+\item Compare with the original configuration $E_p$
+\item[] \textbf{Case 1:} ($E_n < E_p$) New configuration is retained.
+\item[] \textbf{Case 2:} ($E_n > E_p$) New configuration is retained with a probability $P=e^{(E_p-E_n)/kT}$.
+
+\item This procedure is applied to every molecule in the lattice in the same order every time.
+\end{enumerate}
+where $T$ is the temperature of the system. 
+\textcite{fosdick} has shown that after many equilibrations, the lattice will exhibit the equilibrium distribution. 
+
+\subsection{\label{sec:trials}Trial Specifications}
+
+It is important to note that throughout this paper, we refer to the dimensionless quantity $\beta\epsilon$. This comes from the relation $\beta=\frac{1}{kT}$, where $k$ is Boltzmann's constant, and $T$ is the temperature of the system. Critically, $\beta$ and $T$ have an inverse relationship, meaning when we increase $\beta\epsilon$ we are actually decreasing the temperature of the lattice. 
+
+The first experiment was a coarse sweep through temperatures ranging from $\beta\epsilon=0.1$ to $\beta\epsilon=10.0$. Far from the transition temperature, a $L=36$ lattice was used. These runs were equilibrated 8 thousand times before the final energy and order parameter was recorded. Near the transition temperature, a $L=42$ lattice underwent 50 thousand equilibrations before recording the averages. 25 of these trials were performed, each of which taking roughly 15 minutes. The results of these sweeps were averaged out and plotted in~\cref{fig:sweep}.
+
+The second experiment that we performed was a targeted sample at temperatures very close to the transition temperature. The goals of this experiment were to obtain a more exact estimate of the first order phase transition temperature of an $L=42$ lattice. First, the lattice was initialized and equilibrated 50 thousand times. Then every 200 equilibrations after the initial burn-in period, the parameters were recorded. The reason for spacing out the recordings was to decrease how correlated each recorded state was with the previous recording. The more the state could forget its previous state, the more independent each sample could be. We found 200 to be long enough to have systems transition between phases, but not too long as to make computation time within reason. These trials were performed at 11 temperatures between $0.8888\le\beta\epsilon\le 0.8920$. These values were chosen because they were evenly distributed around the exact transition temperature. The histograms at select temperatures are shown in~\cref{fig:histo}
+
+Both of these experiments were completed using a C\texttt{++} program written for these specific experiments. The data interpretation was completed using a Jupyter Notebook. 
