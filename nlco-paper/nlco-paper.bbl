@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{8}%
+\begin{thebibliography}{9}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -63,14 +63,17 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont {Fosdick}},\ }in\ \href@noop {} {\emph {\bibinfo {booktitle} {Methods in Computational Physics: Advances in Research and Applications}}},\ \bibinfo {series} {Statistical Physics}, Vol.~\bibinfo {volume} {1},\ \bibinfo {editor} {edited by\ \bibinfo {editor} {\bibfnamefont {B.}~\bibnamefont {Alder}}, \bibinfo {editor} {\bibfnamefont {S.}~\bibnamefont {Fernbach}},\ and\ \bibinfo {editor} {\bibfnamefont {M.}~\bibnamefont {Rotenberg}}}\ (\bibinfo  {publisher} {Academic Press},\ \bibinfo {address} {New York},\ \bibinfo {year} {1963})\ pp.\ \bibinfo {pages} {245--280}\BibitemShut {NoStop}%
 \bibitem [{my_(2026)}]{my_extra_note}%
   \BibitemOpen
-  \href {https://github.com/evfess/Nematic-Liquid-Crystal-Order---A-Monte-Carlo-Calculation.git} {\bibinfo {title} {Code published in github repository}} (\bibinfo {year} {2026})\BibitemShut {NoStop}%
+  \href {https://github.com/evfess/Nematic-Liquid-Crystal-Order---A-Monte-Carlo-Calculation.git} {\bibinfo {title} {Code published in github repository, click link or run the terminal command: \texttt{gh repo clone evfess/Nematic-Liquid-Crystal-Order---A-Monte- Carlo-Calculation}}} (\bibinfo {year} {2026})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Zhang}\ \emph {et~al.}(1992)\citenamefont {Zhang}, \citenamefont {Mouritsen},\ and\ \citenamefont {Zuckermann}}]{zhangsecondopinion}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Zhang}}, \bibinfo {author} {\bibfnamefont {O.~G.}\ \bibnamefont {Mouritsen}},\ and\ \bibinfo {author} {\bibfnamefont {M.~J.}\ \bibnamefont {Zuckermann}},\ }\bibfield  {title} {\bibinfo {title} {Weak first-order orientational transition in the lebwohl-lasher model for liquid crystals},\ }\href {https://doi.org/10.1103/PhysRevLett.69.2803} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {69}},\ \bibinfo {pages} {2803} (\bibinfo {year} {1992})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Blackman}\ and\ \citenamefont {Vigna}(2018)}]{xoshiro}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Blackman}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Vigna}},\ }\bibfield  {title} {\bibinfo {title} {Scrambled linear pseudorandom number generators},\ }\href {https://api.semanticscholar.org/CorpusID:24138210} {\bibfield  {journal} {\bibinfo  {journal} {ACM Transactions on Mathematical Software (TOMS)}\ }\textbf {\bibinfo {volume} {47}},\ \bibinfo {pages} {1 } (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Marsaglia}(1972)}]{marsaglia}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Marsaglia}},\ }\bibfield  {title} {\bibinfo {title} {Choosing a point from the surface of a sphere},\ }\href {https://api.semanticscholar.org/CorpusID:120039893} {\bibfield  {journal} {\bibinfo  {journal} {Annals of Mathematical Statistics}\ }\textbf {\bibinfo {volume} {43}},\ \bibinfo {pages} {645} (\bibinfo {year} {1972})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Blackman}\ and\ \citenamefont {Vigna}(2018)}]{xoshiro}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Blackman}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Vigna}},\ }\bibfield  {title} {\bibinfo {title} {Scrambled linear pseudorandom number generators},\ }\href {https://api.semanticscholar.org/CorpusID:24138210} {\bibfield  {journal} {\bibinfo  {journal} {ACM Transactions on Mathematical Software (TOMS)}\ }\textbf {\bibinfo {volume} {47}},\ \bibinfo {pages} {1 } (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{not()}]{note_about_delta}%
+  \BibitemOpen
+  \href@noop {} {\bibinfo {title} {$\delta$ was chosen with trial and error to get the monte carlo sample acceptance percentage to be $\sim 40\%$. this was done to stabilize the simulation, so the thermal motions were still based off of their previous state at any point.}}\BibitemShut {Stop}%
 \end{thebibliography}%

@@ -1,0 +1,22 @@
+\appendix
+\section{\label{app:A}Random Vector/Rotation Generation}
+
+The method used for generating a random vector for Monte Carlo equilibrations is called the Marsaglia method of rejection sampling\cite{marsaglia}, which consists of the following steps:
+\begin{enumerate}
+\item Generating two random number $V_1$ and $V_2$ (using Xoshiro256pp\cite{xoshiro}) with a symmetric distribution around 0: $(-1, 1)$. 
+\item Taking the euclidean norm $s$ of the vector $(V_1, V_2)$
+\item If $0 < s < 1$, accept the vector, otherwise repeat steps 1--3 until accepted.
+\item Take the final vector to be $\begin{pmatrix}
+x \\ y \\ z
+\end{pmatrix}=\begin{pmatrix}
+2V_1\sqrt{1-s} \\ 2V_2\sqrt{1-s} \\ 1-2s
+\end{pmatrix}$
+\end{enumerate} 
+
+Generating a random rotation takes this one step further:
+\begin{enumerate}
+\item Treat a vector $\mathbf{r}$ generated with the Marsaglia method as the axis of rotation.
+\item Generate a random number $\theta$ around the symmetric distribution (-1, 1).
+\item Scale $\theta$ by some $\delta$~\cite{note_about_delta}.
+\item Rotate the director of the original configuration $\mathbf{q}$ by $\theta$ around the axis $\mathbf{r}$ to get a vector $\mathbf{\hat{q}}$, which is the new trial director of the molecule.
+\end{enumerate}

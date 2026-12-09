@@ -1,10 +1,10 @@
 # Soft-Matter-Project
-## Nematic-Liquid-Crystal Order - A Monte Carlo Calculation
-
+## Monte Carlo Study of the Isotropic-Nematic Transition in the Lebwohl-Lasher Model of Liquid Crystals on Larger Lattice Sizes
 ### Directions:
 1. Read through `nlco-paper.pdf` for understanding of lattice structure and Monte Carlo Methods used in simulation.
 2. Read through `dataAnalysis.ipynb`, (changing and running anything in there will overwrite saved data).
 3. To alter any source code, read through `main.cpp` and `includ/lattice.hpp`, these are commented files that describe the trials run and lattices created respectively.
+4. To achieve reasonable runtimes and be able to test on larger lattices, it is highly reccommended to have OpenMP installed on your system. (Likely already installed if using VSCode with C++ extension on Windows. If on Mac, must install yourself)
 
 ### Components:
 * __Data Analysis__: in `dataAnalysis.ipynb`, raw data is in the folder `data`. 
