@@ -4,6 +4,7 @@
 #include "vec3.hpp"
 template <typename T>
 
+// unused for now
 struct vec4 {
 
     T x, y, z, w;

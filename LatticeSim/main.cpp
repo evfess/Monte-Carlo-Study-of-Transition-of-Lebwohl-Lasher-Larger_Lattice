@@ -1,7 +1,7 @@
 #include "include/latticeLib.hpp"
 #include <omp.h>
 
-constexpr size_t STEP_SIZE = 50;
+constexpr size_t STEP_SIZE = 100;
 
 static std::random_device rd;
 
@@ -10,17 +10,25 @@ void collectData(Lattice* current, double initial, double final, double interval
 void recordMultiple(Lattice* current, size_t eq, size_t num);
 void timeTrace(Lattice* current, size_t spacing, size_t total_sweeps);
 
+// main method called from dataAnalysis.ipynb
 int main(int argc, char* argv[]) {
+    // For recording Multiple values on one lattice
+    // specifically for histograms
     if (argc == 4 && std::string(argv[1]) == "r") {
         Lattice atEq{42, 1.0 / std::stod(argv[3])};
         recordMultiple(&atEq, STEP_SIZE, std::stoi(argv[2]));
 
-    } else if (argc == 6 && std::string(argv[1]) == "t") {
+    } 
+    // A time trace, wasnt used in actual experiment
+    // just for sanity checks
+    else if (argc == 6 && std::string(argv[1]) == "t") {
         Lattice atEq{42, 0.1};
         atEq.init(1.0 / std::stod(argv[5]), argv[4]);
         timeTrace(&atEq, std::stoi(argv[2]), std::stoi(argv[3]));
 
-    } else {
+    } 
+    // Sweep trials!
+    else {
         Lattice nearEq{36, 0.1};
         Lattice farEq{42, 0.1};
         Lattice* current;
@@ -40,6 +48,7 @@ int main(int argc, char* argv[]) {
     return 0;
 }
 
+// collects the data in the interval with specified step
 void collectData(Lattice* current, double initial, double final, double interval, size_t eq, std::string orderedness) {
 
     int num_steps = static_cast<int>(std::floor((final - initial) / interval + 1e-9)) + 1;
@@ -85,6 +94,7 @@ void collectData(Lattice* current, double initial, double final, double interval
     }
 }
 
+// for histograms, records all at the same temperature
 void recordMultiple(Lattice* current, size_t step_size, size_t num) {
     size_t lattice_size = current->size;
     double temp = current->temperature;
@@ -108,19 +118,15 @@ void recordMultiple(Lattice* current, size_t step_size, size_t num) {
 
 }
 
+// prints the parameters (usually to a csv file, 
+// but designated in dataAnalysis.ipynb)
 void printParams(Lattice* lattice) {
     std::cout << (1.0/lattice->temperature) << ", " << lattice->avgEnergy() << ", " << lattice->order << "\n";
 }
 
-/*
-    Write new method that records the order parameter as a function of sweep number
-    This will show wheter it is equilibrated and flipping between the two states:
-    disordered and ordered. 
 
-    Do this for both a disordered and ordered start to see when the system forgets
-    its starting configuration.
-*/
-
+// Keeps track of the parameters of a single lattice 
+// over time (equilibrations)
 void timeTrace(Lattice* current, size_t spacing, size_t total_sweeps) {
     size_t num_eq = total_sweeps / spacing;
 
@@ -132,18 +138,3 @@ void timeTrace(Lattice* current, size_t spacing, size_t total_sweeps) {
     }
 
 }
-
-/*
-
-
-    We also want to write a new convergence test. ONce we have the data of wheter the
-    lattice is flipping between the states, we need to write a check to see when we
-    need to start recording the markov chain. This happens when |<E>_ordered - <E>_disordered|
-    is less than some tolerance. This will ensure that the system has forgotten its 
-    starting state and reached 'equilibrium'.
-
-    At the transition period, this may not happen for millions of sweeps so cap it at ~100k.
-
-
-    
-*/

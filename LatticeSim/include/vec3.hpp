@@ -3,6 +3,7 @@
 #include <cstddef>
 template <typename T>
 
+// A vector class, written when i was learning c++
 struct vec3 {
 
     T x, y, z;
