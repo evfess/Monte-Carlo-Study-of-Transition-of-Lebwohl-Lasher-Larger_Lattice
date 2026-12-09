@@ -12,4 +12,17 @@ Modeling liquid crystals has been historically very computationally expensive be
 
 In 1973, Lebwohl and Lasher were able to model the isotropic to nematic phase transition of liquid crystals on a cubic lattice with periodic boundaries and only nearest neighbor interactions. 
 
-They used Monte Carlo methods to simulate and sample the phase transition through a range of temperatures.
+They used Monte Carlo methods to simulate and sample the phase transition through a range of temperatures. 
+% FINISH BACKGROUND
+
+\subsection{\label{sec:math}Mathematical Description}
+
+The interaction energies were described by the second Legendre Polynomial, $P_2(x) = \frac{3x^2-1}{2}$:
+\begin{equation}
+    E_{i j} = -\epsilon{P_2(\cos{\theta_{i j}})},
+\end{equation}
+where $\epsilon$ is the maximum interaction energy, and $\theta_{i j}$ is the angle between the long axes of the rod-like molecule. As described in the previous section, the Lebwohl and Lasher model only uses nearest neighbor interactions, so the total energy of the system is,
+\begin{equation}
+    E = -\epsilon \sum_{\langle i j \rangle}P_2(\cos{\theta_{i j}}),
+\end{equation}
+where $\langle i j \rangle$ designates only nearest neighbor molecules. 
