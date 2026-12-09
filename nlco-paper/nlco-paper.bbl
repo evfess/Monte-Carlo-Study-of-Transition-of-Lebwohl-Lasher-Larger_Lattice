@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{4}%
+\begin{thebibliography}{5}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -61,4 +61,7 @@
 \bibitem [{\citenamefont {Fosdick}(1963)}]{fosdick}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont {Fosdick}},\ }in\ \href@noop {} {\emph {\bibinfo {booktitle} {Methods in Computational Physics: Advances in Research and Applications}}},\ \bibinfo {series} {Statistical Physics}, Vol.~\bibinfo {volume} {1},\ \bibinfo {editor} {edited by\ \bibinfo {editor} {\bibfnamefont {B.}~\bibnamefont {Alder}}, \bibinfo {editor} {\bibfnamefont {S.}~\bibnamefont {Fernbach}},\ and\ \bibinfo {editor} {\bibfnamefont {M.}~\bibnamefont {Rotenberg}}}\ (\bibinfo  {publisher} {Academic Press},\ \bibinfo {address} {New York},\ \bibinfo {year} {1963})\ pp.\ \bibinfo {pages} {245--280}\BibitemShut {NoStop}%
+\bibitem [{my_(2026)}]{my_extra_note}%
+  \BibitemOpen
+  \href {https://github.com/evfess/Nematic-Liquid-Crystal-Order---A-Monte-Carlo-Calculation.git} {\bibinfo {title} {Code published in github repository}} (\bibinfo {year} {2026})\BibitemShut {NoStop}%
 \end{thebibliography}%
