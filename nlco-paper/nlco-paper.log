@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  9 DEC 2026 01:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  9 DEC 2026 10:18
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1051,12 +1051,12 @@ File: ../LatticeSim/figures/histogram_grid.png Graphic file (type png)
 <use ../LatticeSim/figures/histogram_grid.png>
 Package pdftex.def Info: ../LatticeSim/figures/histogram_grid.png  used on input line 11.
 (pdftex.def)             Requested size: 510.0pt x 535.461pt.
-) (./conc.tex) (./nlco-paper.bbl [2
+) [2
 pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.54 ...bfnamefont {G.}~\bibnamefont {Lasher}},\ }
-                                                  \bibfield  {title} {\bibin...]) [3 <../LatticeSim/figures/brokenplot.png>] [4 <../LatticeSim/figures/histogram_grid.png>] (./nlco-paper.aux)
+l.71 
+     ] (./conc.tex) (./nlco-paper.bbl) [3 <../LatticeSim/figures/brokenplot.png>] [4 <../LatticeSim/figures/histogram_grid.png>] (./nlco-paper.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1065,18 +1065,18 @@ Package rerunfilecheck Info: File `nlco-paper.out' has not changed.
 (rerunfilecheck)             Checksum: 0D26C11F30F2188CA1077846EEC4016F;1736.
  ) 
 Here is how much of TeX's memory you used:
- 49379 strings out of 473190
- 1204034 string characters out of 5715801
- 1833520 words of memory out of 5000000
- 72100 multiletter control sequences out of 15000+600000
+ 49380 strings out of 473190
+ 1204044 string characters out of 5715801
+ 1831521 words of memory out of 5000000
+ 72101 multiletter control sequences out of 15000+600000
  570468 words of font info for 77 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,9n,105p,1210b,1193s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,9n,105p,1210b,1123s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on nlco-paper.pdf (4 pages, 605443 bytes).
+Output written on nlco-paper.pdf (4 pages, 606012 bytes).
 PDF statistics:
- 213 PDF objects out of 1000 (max. 8388607)
- 160 compressed objects within 2 object streams
+ 215 PDF objects out of 1000 (max. 8388607)
+ 162 compressed objects within 2 object streams
  29 named destinations out of 1000 (max. 500000)
  111 words of extra memory for PDF output out of 10000 (max. 10000000)
 
