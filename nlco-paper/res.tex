@@ -3,7 +3,7 @@
 \begin{figure*}[!htb]
     \centering
     \includegraphics[width=\textwidth]{brokenplot.png}
-    \caption{Plot of the average energy ${\langle E\rangle}$, normalized to be in the range $-1\le\langle E\rangle\le 0$ and $M$ throughout the sweep through temperatures, including an indication of a first order transition in the discontinuity in both lines, around $\beta\epsilon\simeq 0.89$}\label{fig:sweep}
+    \caption{Plot of the average energy ${\langle E\rangle}$, normalized to be in the range $-1\le\langle E\rangle\le 0$ and $M$ throughout the sweep through temperatures, including an indication of a first order transition in the discontinuity in both lines, around $\beta\epsilon\simeq 0.89$.}\label{fig:sweep}
 \end{figure*}
 
 \begin{figure*}
@@ -13,15 +13,14 @@
 \end{figure*}
 
 
-The extreme drop-off of the average energy $\langle E\rangle$ and even more so of the order $M$ shown in~\cref{fig:sweep} suggests that an $L=42$ lattice goes through a first order phase transition at approximately $\beta\epsilon=0.89$. This is further supported by the fact that in~\cref{fig:histo} there are two stable states at the critical temperature, one with order $M=0.07$ and another with order $M=0.20$. The system will tunnel between these two states periodically after equilibrations. Runs near the transition never settled in one of the two states forever, they did however get recorded at equilibrations between the tunnelling, which is why there is a noticable amount of occurrences between the two peaks. 
+The extreme drop-off of the average energy $\langle E\rangle$ and even more so of the order $M$ shown in~\cref{fig:sweep} suggests that an $L=42$ lattice goes through a first order phase transition at approximately $\beta\epsilon=0.89$. This is further supported by the fact that in~\cref{fig:histo} there are two stable states at the critical temperature, one with order $M=0.07$ and another with order $M=0.20$. The system will tunnel between these two states periodically after equilibrations. Runs near the transition never settled in one of the two states forever, they did however get recorded at equilibrations between the tunnelling, which is why there is a noticeable amount of occurrences between the two peaks. 
 
-At $\beta\epsilon$ below this transition temperature, the order $M$ approaches zero, and at $\beta\epsilon$ above the transition temperature, the order $M$ approaches unity. When the calculations were done on smaller lattices, the discontinuity in~\cref{fig:sweep} was much less pronounced, and the histograms in~\cref{fig:histo} were much more smeared looking, showing no bimodality or latent heat between phases. We would expect with larger lattices for the peaks of the histogram at critical temperature to be even more spread out and sharp.
+At $\beta\epsilon$ below this transition temperature, the order $M$ approaches zero, and at $\beta\epsilon$ above the transition temperature, the order $M$ approaches unity. When examined on smaller lattices, the discontinuity in~\cref{fig:sweep} was much less pronounced, and the histograms in~\cref{fig:histo} were much more smeared looking, showing no bimodality or latent heat between phases. We would expect with larger lattices for the peaks of the histogram at critical temperature to be even more spread out and sharp.
 
-The histograms of $\beta\epsilon=0.8900$ and $\beta\epsilon=0.8908$ show sharper peaks and no bimodality, but the are clustered in disordered and ordered states respectively. This means we can rule them out of the transition region, and deduce that a first order phase transition occurs at $\beta\epsilon=\frac{\epsilon}{kT}=0.8904\pm 0.0002$. The change in the order parameter of the discontinuity, $\Delta M = 0.2283$, and the latent heat $\Delta E=0.1251 \epsilon$. We compare these results with the the spontaneous ordering, latent heat, and transition temperature of Lebwohl and Lasher in~\cref{tab:table}.
+The histograms of $\beta\epsilon=0.8900$ and $\beta\epsilon=0.8908$ show sharper peaks and no bimodality, but they are clustered in disordered and ordered states respectively. This means we can rule them out of the transition region, and deduce that a first order phase transition occurs at $\beta\epsilon=\frac{\epsilon}{kT}=0.8904\pm 0.0002$. The change in the order parameter of the discontinuity, $\Delta M = 0.2283$, and the latent heat $\Delta E=0.1251 \epsilon$. The latent heat and spontaneous ordering were calculated in the approach described in Appendix~\ref{app:B} We compare these results with the spontaneous ordering, latent heat, and transition temperature of Lebwohl and Lasher in~\Cref{tab:table}. 
 
 \begin{table}
     \centering
-    \vspace{0.5cm}
     \begin{NiceTabularX}{\linewidth}{c c X X c}
         \toprule[1.5pt]
          & & L\&L\cite{lebwohl} & Zhang\cite{zhangsecondopinion} & Results\\ \midrule
@@ -29,7 +28,7 @@ The histograms of $\beta\epsilon=0.8900$ and $\beta\epsilon=0.8908$ show sharper
         Ordering & $\Delta M$ & $0.33$ & $\sim0.225$ & $0.228$ \\ 
         Latent Heat & $\Delta E$ & $1.09\epsilon$ & $0.20\epsilon$ & $0.125\epsilon$\\ \bottomrule[1.5pt]
     \end{NiceTabularX}
-    \caption{Comparing the spontaneous ordering at the transition, transition temperature, and latent heat of transition of the \textcite{lebwohl} calculation and the \textcite{zhangsecondopinion} calculation with the results found in our trials. Note: The spontaneous ordering was not specifically stated in the Zhang \textit{et al.} paper, but the graph of Free energy as a function of ${\langle P_2\rangle}$ with differing temperatures showed a local minimum developing around ${\langle P_2\rangle}=0.225$ at the transition temperature.}\label{tab:table}
+    \caption{Comparing the spontaneous ordering at the transition, transition temperature, and latent heat of transition of the \textcite{lebwohl} calculation and the \textcite{zhangsecondopinion} calculation with the results found in our trials. Note: The spontaneous ordering was not specifically stated in the Zhang \textit{et al.} paper, but the graph of Free energy as a function of ${\langle P_2\rangle}$ with different temperatures showed a local minimum developing around ${\langle P_2\rangle}=0.225$ at the transition temperature.}\label{tab:table}
 \end{table}
 
 The results in our simulations predict the same behavior of the system with almost the exact transition temperature~\textcite{lebwohl} found in 1972, even though ours had to be run on much higher lattices. This could imply either the simulation created for this calculation is more correct because it was run on a larger lattice and is more physical, or is less correct and was implemented slightly incorrectly. To explore this, we also compare with the results of~\textcite{zhangsecondopinion} in~\cref{tab:table}. Zhang \textit{et al.} used a $L=28$ size lattice, and obtained results almost exactly like the results found in this paper, which points toward the smaller lattice as the reason Lebwohl and Lasher achieved slightly different parameters. Zhang \textit{et al.} found that spontaneous ordering moves slightly lower with a larger lattice, and that the energy barrier between states becomes bigger with larger lattices. This might explain the fact that we did not see an obvious free energy barrier until $L\gtrsim 36$. 

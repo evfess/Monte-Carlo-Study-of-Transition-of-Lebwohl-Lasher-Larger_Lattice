@@ -4,7 +4,7 @@ Liquid crystals have proven to be especially useful in the field of optics and e
 
 Liquid crystals are rod-like molecules that, depending on the temperature, can be isotropic or nematic. The isotropic phase of a liquid crystal means the molecule axes are randomly distributed, with no clear order. Contrastly, the nematic phase of a liquid crystal is when the molecule axes generally point in a common direction, called the director. As temperature increases, liquid crystals will undergo a first-order transition from an ordered state (nematic) to a disordered state (isotropic).
 
-Modeling liquid crystals has been historically very computationally expensive because each molecule must interact with every other molecule in the entire fluid. The two initial ways physicists have been able to bypass this are \begin{enumerate*}[label=\arabic*\symbol{41}]
+Modeling liquid crystals has been historically very computationally expensive because each molecule must interact with every other molecule in the entire fluid. The two main ways physicists have been able to bypass this are \begin{enumerate*}[label=\arabic*\symbol{41}]
 \item by placing the molecules on a cubic lattice, which replaces the need for a distance calculation with a simple constant $\epsilon$, and \item by only computing the interactions between nearest neighbors.
 \end{enumerate*}  The reason our approximation can neglect all non-nearest neighbor interactions is because these interactions are van der Waals interactions that go like $\frac{1}{r^6}$, and in a cubic lattice next-nearest neighbors will still be $\sqrt{2}$ times the distance away. This means that the maximum interaction energy that next-nearest neighbors will have is about $\epsilon/8$, and the closest after that has $\epsilon/27$.
 

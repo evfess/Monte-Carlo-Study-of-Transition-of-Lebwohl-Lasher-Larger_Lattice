@@ -1,1 +1,15 @@
 \section{\label{sec:conclusion}Conclusion}
+
+In these experiments, we simulated the Isotropic-Nematic Transition in the Lebwohl-Lasher model of liquid crystals with lattice sizes up to $L=42$. Monte Carlo methods were used to simulate the lattices through a range of temperatures. A first order phase transition was found to occur at the critical temperature $\beta\epsilon=\frac{\epsilon}{kT}=0.8904\pm 0.0002$. To connect these dimensionless quantities with something tangible, take the liquid
+crystal octylcyanobiphenyl (8CB)~\cite{zhangsecondopinion}. Its experimental critical temperature is $T=40.8\unit{\celsius}$, and its latent heat is $\Delta E = 612\unit{\frac{\joule}{\mole}}$. Using the results we ended up with,
+\begin{align}
+    T_c &= 40.8\unit{\celsius} = 313.95~\unit{\kelvin}\\ &= \frac{1}{k\beta} \rightarrow \beta=2.3070\times{10^{20}}\unit{\joule^{-1}}, \\
+    \beta\epsilon &= 0.8904 \rightarrow \epsilon = 3.859\times 10^{-21}~\unit{\joule},\\
+    \Delta E &= 0.1251 \epsilon = 290.5\unit{\frac{\joule}{\mole}},
+\end{align}
+which is approximately $321\unit{\frac{\joule}{\mole}}$ smaller than the actual value. Our best guess as to why this happened is because of the finite-lattice limitations, and also because of how the latent heat was calculated in Appendix~\ref{app:B}. 
+
+\subsection{\label{subsec:further}Further Investigations}
+
+In the future, we would like to experiment with even larger lattice sizes, which would increase the free energy barrier and be more physically sound. Increasing the step size in between taking data points, especially around the equilibrium, might decrease how closely each data point is correlated to the one previous. We would also like to experiment with a system that can sense when a lattice has hit an equilibrium, meaning where the order parameter or average energy stops changing by some tolerance for some amount of equilibrations. This could be why we were getting less sharply defined peaks for $L\lesssim 36$. 
+

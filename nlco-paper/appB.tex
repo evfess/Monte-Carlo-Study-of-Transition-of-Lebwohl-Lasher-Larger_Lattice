@@ -1,0 +1,9 @@
+\section{\label{app:B}Latent Heat and Spontaneous Ordering Calculation}
+
+The same techniques were used for both latent heat and spontaneous ordering calculations. The following steps were taken for both parameters:
+
+\begin{enumerate}
+    \item Create two histograms of the respective parameter. One at the temperature right before the transition (in this case $\beta\epsilon=0.8888$) and one at the temperature right after the transition ($\beta\epsilon=0.8920$).
+    \item Fit a Gaussian to the tops of the bars of the histogram using SciPy \texttt{curve\_fit} function.
+    \item Subtract the centers of the peaks of the Gaussians to find the respective parameter.
+\end{enumerate}
